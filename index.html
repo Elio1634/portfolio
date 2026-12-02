@@ -232,6 +232,85 @@
         }
     </style>
 </head>
+    <!-- ===== TRADUCTION AUTOMATIQUE (à coller avant </body>) ===== -->
+<style>
+  /* Cache la barre et les éléments Google */
+  .skiptranslate iframe, .goog-te-banner-frame, #goog-gt-tt { display: none !important; }
+  body { top: 0 !important; }
+
+  /* Bouton de langue */
+  #lang-btn {
+    position: fixed; top: 16px; right: 16px; z-index: 9999;
+    padding: 8px 14px; border: none; border-radius: 20px;
+    background: #222; color: #fff; font: 600 14px sans-serif;
+    cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.25);
+  }
+  #lang-btn:hover { background: #444; }
+</style>
+
+<button id="lang-btn" class="notranslate" translate="no">🇬🇧 English</button>
+<div id="google_translate_element" style="display:none"></div>
+
+<script>
+(function () {
+  var SOURCE = 'fr'; // langue d'origine de ton portfolio
+
+  function getCookie(name) {
+    var m = document.cookie.match('(^|;) ?' + name + '=([^;]*)(;|$)');
+    return m ? m[2] : null;
+  }
+  function setTranslation(lang) {
+    document.cookie = 'googtrans=/' + SOURCE + '/' + lang + '; path=/';
+  }
+  function clearTranslation() {
+    var expired = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+    document.cookie = expired;
+    document.cookie = expired + ' domain=' + location.hostname;
+  }
+
+  var cookie = getCookie('googtrans');
+  var isTranslated = !!cookie && cookie.indexOf('/' + SOURCE + '/') === 0;
+
+  // Détection automatique (une seule fois, selon la langue du navigateur)
+  var browserLang = (navigator.language || SOURCE).toLowerCase();
+  var target = browserLang.slice(0, 2);
+  if (browserLang === 'zh-tw' || browserLang === 'zh-hk') target = 'zh-TW';
+  else if (target === 'zh') target = 'zh-CN';
+
+  var alreadyChose = null;
+  try { alreadyChose = localStorage.getItem('langChoice'); } catch (e) {}
+
+  if (!alreadyChose && !isTranslated && target !== SOURCE) {
+    try { localStorage.setItem('langChoice', 'auto'); } catch (e) {}
+    setTranslation(target);
+    location.reload();
+    return;
+  }
+
+  // Bouton : bascule entre l'original et l'anglais
+  var btn = document.getElementById('lang-btn');
+  btn.textContent = isTranslated ? '🇫🇷 Français' : '🇬🇧 English';
+
+  btn.addEventListener('click', function () {
+    try { localStorage.setItem('langChoice', 'manual'); } catch (e) {}
+    if (isTranslated) clearTranslation();
+    else setTranslation('en');
+    location.reload();
+  });
+
+  // Widget Google Translate
+  window.googleTranslateElementInit = function () {
+    new google.translate.TranslateElement({
+      pageLanguage: SOURCE,
+      autoDisplay: false
+    }, 'google_translate_element');
+  };
+  var s = document.createElement('script');
+  s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+  document.body.appendChild(s);
+})();
+</script>
+<!-- ===== FIN TRADUCTION ===== -->
 <body>
 
     <canvas id="bg"></canvas>
@@ -248,17 +327,6 @@
             <a href="#cv">CV</a>
             <a href="#contacts">Contact</a>
     </nav>
- <div id="google_translate_element"></div>
-<script>
-  function googleTranslateElementInit() {
-    new google.translate.TranslateElement({
-      pageLanguage: 'fr',
-      includedLanguages: 'en'
-    }, 'google_translate_element');
-  }
-</script>
-<script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-        </div>
     <header>
         <h1>ELY GOMEZ</h1>
         <p>23 ans • Permis B/A1 • Véhicule personnel • Gannat (03800)</p>
